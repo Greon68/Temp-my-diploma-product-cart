@@ -4,7 +4,7 @@ import { LoadSuccess } from "./LoadSuccess";
 export const CartForm = (props) => {
   console.log("CartForm props -", props);
 
-  const { orders } = props;
+  const { orders, clearLocalStorage } = props;
   // Состояние для формы:
   const [form, setForm] = useState({
     phone: "",
@@ -14,15 +14,14 @@ export const CartForm = (props) => {
 
   // Деструктурируем поля формы:
   const { phone, address, policy } = form;
-
-  // Данные для отправки POST-запроса - УДАЛИ:
-//   const [postBody, setPostBody] = useState({
-//     owner: {},
-//     items: [],
-//   });
+    // Форма загружена не полностью :
+    const [errorForm , setErrorForm]= useState(false)
 
   // Запуск сообщения об успешно загруженных на сервер данных:
   const [successMessage, setSuccessMessage] = useState(false);
+
+  // Убираем сообщение об успешной загрузке заказа на сервер , если в таблице есть заказы:
+    // if(orders.length >0) { setSuccessMessage(false)}
 
 // Формируем  массив данных для POST-запроса :
 // Создаём пустой массив
@@ -30,7 +29,7 @@ export const CartForm = (props) => {
 // Заполняем массив объектами данных о заказах из корзины
   orders.map((order) =>
     ordersPost.push({
-      id: order.id,
+      id: order.orderId,
       price: order.price,
       count: order.count,
     })
@@ -62,6 +61,7 @@ export const CartForm = (props) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // setErrorForm(false)
     // console.log("submit target-", e.target);
     const { target } = e;
 
@@ -85,13 +85,17 @@ export const CartForm = (props) => {
       // Производим POST-запрос на сервер:
       loaderOrders(postBody)
 
-      // Обнуляем поля формы :
-      // setForm({
-      //     phone:'',
-      //     address:'',
-      //     policy: false
-      // })
+    //   Обнуляем поля формы :
+      setForm({
+          phone:'',
+          address:'',
+          policy: false
+      })
+    // Удаляем содержимое из LocalStorage:
+    clearLocalStorage();
+    // Если форма не заполнена полностью:
     } else {
+      setErrorForm(true)
       console.log("Ошибка в заполнении формы");
     }
   };
@@ -100,6 +104,11 @@ export const CartForm = (props) => {
   const handleChange = (e) => {
     // console.log("even:", e);
     // console.log("event target :", e.target);
+
+    // Удаляем сообщение о необходимости заполнения всех полей формы:
+    setErrorForm(false);
+    // Удаляем сообщение об успешной загрузки заказа на сервер:
+    setSuccessMessage(false)
     const { name, value, type, checked } = e.target;
     // console.log("value :", value);
     setForm((prevForm) => ({
@@ -160,6 +169,7 @@ export const CartForm = (props) => {
           </button>
         </form>
         {successMessage && <LoadSuccess/> }
+        {errorForm && <h3> Введите полные данные </h3>}
       </div>
     </section>
     

@@ -9,8 +9,8 @@ function App() {
 
   return (
     <>
-      {/* <Product/> */}
-      <Cart/>
+      <Product/>
+      {/* <Cart/> */}
       {/* <OrderPost/> */}
       {/* <OrderPostForm/> */}
       

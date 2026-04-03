@@ -82,6 +82,13 @@ export const Cart = () => {
   const onDeleteOrder = (id) => {
     setOrders((prev) => prev.filter((elem) => elem.orderId !== id));
   };
+
+  // Функция очистки LocalStorage:
+  const clearLocalStorage =()=>{
+    localStorage.clear();
+    // обнуляем список заказов:
+    setOrders([])
+  }
   // ***************************************************
 
   // // ФОРМА
@@ -137,8 +144,9 @@ export const Cart = () => {
 
   return (
     <>
-      {orders.length < 1 && <p className="non-orders"> В корзине нет товаров </p>}
-      {orders.length >= 1 && (
+      {/* {orders.length < 1 && <p className="non-orders"> В корзине нет товаров </p>} */}
+      {/* {orders.length >= 1 &&  */}
+        {/* ( */}
         <>
           <section className="cart text-center">
             <h2 className="text-center">Корзина</h2>
@@ -190,7 +198,7 @@ export const Cart = () => {
           </section>
 
           {/* ФОРМА ОТПРАВКИ ЗАКАЗА */}
-          <CartForm orders={orders}/>
+          <CartForm orders={orders} clearLocalStorage={clearLocalStorage}/>
           {/* <section className="order">
             <h2 className="text-center">Оформить заказ</h2>
             <div className="card" style="max-width: 30rem; margin: 0 auto;">
@@ -248,7 +256,8 @@ export const Cart = () => {
             </div>
           </section> */}
         </>
-      )}
+      {/* ) */}
+      {/* } */}
     </>
   );
 };
